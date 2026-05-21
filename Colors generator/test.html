@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="./test.css" rel="stylesheet">
+	<title>CSS-only Gradient Color Generator</title>
+</head>
+<body data-start-color="#5328a6" data-end-color="#801b50">
+<h1>CSS-only Gradient Color Generator</h1>
+<q>Generate a set of gradient colors based on two base colors, following the longest hue path.</q>
+<section>
+	<h2>Instructions</h2>
+	<ol id="instructions">
+		<li>Change the <code>data-start-color</code> and <code>data-end-color</code> attributes on the <code>&lt;body&gt;</code> element to the desired values.</li>
+		<li>Update the reference colors as needed by adding or removing <code>&lt;li&gt;</code> elements and changing their <code>data-color</code>.</li>
+		<li>Add or remove <code>&lt;li&gt;</code> elements within color lists to generate more or fewer colors.</li>
+		<li>Use the existing colors to check contrast against the generated colors.</li>
+		<li>If desired, adjust the CSS variables <code>--lightness-boost-slope</code> and <code>--chroma-constant-boost</code> to fine-tune the color generation.</li>
+		<li>Once satisfied with the generated colors, open the browser console to see the generated colors. If necessary, use external tools to get the hex codes.</li>
+	</ol>
+</section>
+<section>
+	<h2>Existing colors</h2>
+	<ul class="colors-list">
+		<li data-color="#f47fff"></li>
+		<li data-color="#010101"></li>
+		<li data-color="#8f5ec9"></li>
+		<li data-color="#616567"></li>
+		<li data-color="#edcd55"></li>
+		<li data-color="#92e0ac"></li>
+		<li data-color="#6fa9de"></li>
+		<li data-color="#e49a5e"></li>
+		<li data-color="#e91e63"></li>
+		<li data-color="#272727"></li>
+	</ul>
+</section>
+<section>
+	<h2>Generated colors</h2>
+	<ul class="colors-list" id="no-transform">
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+	</ul>
+</section>
+<section>
+	<h2>Boosted colors</h2>
+	<ul class="colors-list" id="boosted">
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+		<li></li>
+	</ul>
+</section>
+</body>
+</html>

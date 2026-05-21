@@ -1,0 +1,101 @@
+:root {
+	--light: #818181;
+	--dark: #1A1A1E;
+	--darker: #121214;
+}
+
+body {
+	background-color: var(--darker);
+	display: grid;
+	gap: 1em;
+	padding: 1em;
+	color: var(--light);
+	font-family: system-ui, sans-serif;
+	--start-color: attr(data-start-color type(<color>));
+	--end-color: attr(data-end-color type(<color>));
+}
+
+h1 {
+	margin: 0;
+}
+
+section {
+	display: grid;
+	gap: 1em;
+	background-color: var(--dark);
+	border-radius: 1em;
+	padding: 1em;
+}
+
+h2 {
+	margin: 0;
+}
+
+#instructions {
+	margin: 0;
+}
+
+code {
+	background-color: var(--darker);
+	padding: 0.2em 0.4em;
+	border-radius: 0.3em;
+}
+
+.colors-list {
+	padding: 0;
+	display: flex;
+	gap: 1em;
+	counter-reset: item;
+}
+
+.colors-list > * {
+	list-style-type: none;
+	counter-increment: item;
+	&::before {
+		content: "@Color " counter(item);
+	}
+}
+
+.colors-list > [data-color] {
+	&::before, &::after {
+		color: attr(data-color type(<color>));
+	}
+	position: relative;
+	&:hover::after {
+		content: attr(data-color);
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		translate: -50% 0;
+	}
+}
+
+.colors-list > :not([data-color]) {
+	/* hue interpolation */
+	--ratio: calc((sibling-index() - 1) / (sibling-count() - 1));
+	--percentage: calc(var(--ratio) * 100%);
+	--color: color-mix(
+		in hsl longer hue,
+		var(--end-color) var(--percentage),
+		var(--start-color) calc(100% - var(--percentage))
+	);
+}
+
+#no-transform :not([data-color]) {
+	color: var(--color);
+}
+
+#boosted :not([data-color]) {
+	/* settings */
+	--lightness-boost-slope: 0.4;
+	--chroma-constant-boost: 1.5;
+	/* lightness and chroma boost */
+	--lightness-boost: calc(1 + var(--ratio) * var(--lightness-boost-slope));
+	--color-booster: oklch(
+		from var(--color)
+		calc(l * var(--lightness-boost))
+		calc(c * var(--chroma-constant-boost))
+		h
+	);
+	color: var(--color-booster);
+}
